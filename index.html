@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notcoin — Oddiy bosish o‘yini</title>
+<style>
+  body {
+    background: radial-gradient(circle at center, #0a0f1c 0%, #000 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    color: #ffd166;
+    font-family: sans-serif;
+    user-select: none;
+  }
+  svg {
+    width: 160px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+  svg:active {
+    transform: scale(0.9);
+  }
+  #count {
+    font-size: 36px;
+    font-weight: bold;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Tanga (SVG chizilgan) -->
+<svg id="coin" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="gold" cx="30%" cy="30%">
+      <stop offset="0%" stop-color="#fff8de"/>
+      <stop offset="50%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#ffb347"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="80" fill="url(#gold)" stroke="#b0701b" stroke-width="6"/>
+  <circle cx="100" cy="100" r="60" fill="rgba(255,255,255,0.15)"/>
+  <text x="100" y="115" text-anchor="middle" font-size="70" font-weight="700" fill="#5a3000">N</text>
+</svg>
+    
+<div id="count">0</div>
+
+<script>
+  let count = 0;
+  const coin = document.getElementById('coin');
+  const countDisplay = document.getElementById('count');
+
+  coin.addEventListener('click', () => {
+    count++;
+    countDisplay.textContent = count;
+  });
+</script>
+
+</body>
+</html>
